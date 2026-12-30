@@ -3,8 +3,7 @@ import 'react-widgets/styles.css'
 import {
   HashRouter as Router,
   Route,
-  Switch,
-  useLocation
+  Routes
 } from 'react-router-dom'
 
 import { projects } from './Components/projects'
@@ -14,20 +13,18 @@ import './App.scss'
 import './appConfig'
 
 const App = () => {
-  const location = useLocation()
-
   return (
     <div className='app-container'>
       <div className='app-row-header'>
         <Navbar />
       </div>
       <div className='app-row-body'>
-        <Switch location={location}>
-          <Route exact path='/' component={PageHome} />
-          {projects.map(({ path, component }) =>
-            <Route key={path} exact path={`/${path}`} component={component} />
+        <Routes>
+          <Route path='/' element={<PageHome />} />
+          {projects.map(({ path, component: Component }) =>
+            <Route key={path} path={`/${path}`} element={<Component />} />
           )}
-        </Switch>
+        </Routes>
       </div>
     </div>
   )

@@ -57,7 +57,7 @@ export const LogoHeader = () => {
     return (
         <Row className='pokemon-game-header'>
             <Col xs={1} md={2} className='d-flex align-items-center justify-content-center'>
-                <Link className='leader-board-link' to='scores' target="_blank" rel="noopener noreferrer">
+                <Link className='leader-board-link' to='/pokemon/scores' target="_blank" rel="noopener noreferrer">
                     <GiTrophy size='30%' />
                 </Link>
             </Col>
