@@ -11,7 +11,7 @@ const AgeCalc = () => {
     const todaysDate = useMemo(() => new Date(), [])
     const [birthDate, setBirthDate] = useState(new Date())
 
-    const { years, months, days } = useMemo(() => {
+    const { years = 0, months = 0, days = 0 } = useMemo(() => {
         return getInterval(birthDate, todaysDate)
     }, [birthDate, todaysDate])
 
